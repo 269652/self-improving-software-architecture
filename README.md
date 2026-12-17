@@ -90,3 +90,9 @@ may go without a person.
 This is a description of an architecture that is built and in daily use. It is not a standard, and it publishes no benchmark.
 Where something is planned rather than built, the text says so. See
 [open questions](docs/08-conformance.md#open-questions) for what is not solved.
+
+## License
+
+This work is licensed under the [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/)
+(CC BY 4.0); see [LICENSE](LICENSE). You may share and adapt it for any purpose, as long as you give credit and link to this
+repository. The reference implementation, [Zeff](https://github.com/269652/Zeff), has its own license (AGPL-3.0).
