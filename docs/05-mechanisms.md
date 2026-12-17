@@ -73,9 +73,76 @@ thing that repairs the problem.
 - one at a time, a daily limit, never one tried recently or one an automatic repair already failed on;
 - the change is held as **one undo entry** past the usual history limits;
 - a note offers *Keep it* and *Roll back*;
-- a probe's repair is checked at once; if the problem returns later, the change is rolled back and the problem waits for a person;
-- after a quiet period the change is kept;
+- the part is checked red before and green after the change (see *Acceptance check*); a probe's repair is checked at once;
+- a try that doesn't count is taken back and the next one is told why, up to three tries (see *Tries and their archive*);
+- if the problem returns later, the change is rolled back and the problem waits for a person;
+- after a quiet period the change is kept, unless the guard named it;
 - one switch turns automatic repairs off; safe mode stops them.
+
+## Acceptance check
+
+**Purpose.** Know at once whether a repair repaired what was seen, without waiting for the problem to return.
+
+**How.** Before the change, the part a problem is about is asked again without doing anything for real: a flow's failed run
+again, dry (nothing written, nothing sent), with the input it had; a view's template checked against its data; a probe asked
+again. The failure should show (red). After the change the same check should pass (green). A check is only decisive when the
+failure showed before. A part that can't be checked without running it for real (a function the AI changed stays off) gets no
+verdict, and the later judges decide.
+
+## The guard
+
+**Purpose.** Catch a repair that makes a failure invisible instead of fixing it: the objective hacking reported for
+self-improving agents.
+
+**How.** The guard reads the change's diffs (each part as it was and as it is) and names patterns: an error caught and dropped;
+going on after an error; a throw or assertion taken out; a check, probe or test taken out; more than half of a part taken out. A
+change it names doesn't count as a try on trial and is never kept by itself. It reads patterns, so it can be wrong both ways: it
+is one more judge, not the last one.
+
+## Tries and their archive
+
+**Purpose.** One failed try should not end a repair, and the next try should learn from it.
+
+**How.** On trial, up to a small number of tries (three in the reference). A try whose check still fails, or which the guard
+names, is taken back at once. The next try is given what the earlier ones did and why they didn't count. If none counts, the
+last one is taken back too, and the problem waits for a person. Every try (what it changed, what its check and the guard said)
+is kept with the problem, as an archive of candidates.
+
+## Repair memory
+
+**Purpose.** What worked before is tried first.
+
+**How.** A repair that is kept (by a person, or after its quiet period) is remembered by the kind of part and the shape of its
+error, with names and numbers taken out, together with what the assistant said it changed. The next repair is told the most
+similar ones (word overlap of the error shapes; the same kind of part counts more). Only names and error shapes are kept, never
+content; the newest hundred.
+
+## Effects of rules
+
+**Purpose.** Rules are judged by what came of them, not by what they say.
+
+**How.** Each time an intent is acted on (a click, an automatic repair), the rule, the intent and the subject are noted, once a
+day per subject. After a settling period the note counts as *helped* (the situation is gone) or *persisting* (it is still there).
+Weight = (helped + 1) / (decided + 2). Offers are ordered by it; a rule decided at least four times with a weight under ¼ is
+marked weak. Nothing is changed automatically: a weak rule is shown to a person.
+
+## Fault-injection benchmark
+
+**Purpose.** Measure the repairer itself, on faults whose answer is known.
+
+**How.** Known faults are planted in a throwaway account, one of each kind the acceptance check covers: a view with an element
+the language doesn't have, a function that doesn't load, a flow with an action that isn't there. Each is recorded as the problem
+it would be at runtime and handed to the repair on trial. Measured: reproduced, repaired, tries, taken back, flagged by the
+guard, regressed (a healthy part beside it broken), time. A fault may bring its own "does it work now?" question where the
+acceptance check gives no verdict.
+
+## The repairer improving itself
+
+**Purpose.** Improve the improver, under the same consent rules as everything else.
+
+**How.** The repair's current instructions and a variant repair the same planted faults. The scores are compared outside the AI
+(more repaired and not regressed, then fewer flagged, then fewer tries). A variant that does better becomes a proposal to change
+the instructions, with both scores as its reason. Only a person applies it, and it can be undone like any proposal.
 
 ## Proposals and pitches
 

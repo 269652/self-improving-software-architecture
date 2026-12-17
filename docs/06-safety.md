@@ -60,7 +60,8 @@ A test renders every block a plugin ships and asserts that its reads and buttons
 | Threat | Counter |
 | --- | --- |
 | A repair breaks something else | one undo entry; the problem's return rolls it back; quiet period before keeping; rate limits |
-| **Gaming the judge** (hiding a failure instead of fixing it) | the judge is outside the AI (probes are declared by the plugin, read-only); problems re-open when they return; a person can review every change card. *Reduced, not ruled out.* |
+| **Gaming the judge** (hiding a failure instead of fixing it) | the judge is outside the AI (the part's own check red → green; probes are declared by the plugin, read-only); a guard names changes that swallow errors or take checks out, and those are never kept by themselves; problems re-open when they return; a person can review every change card. *Reduced, not ruled out.* |
+| The improver tuning itself toward a bad measure | its instructions change only by proposal, with the benchmark scores as the reason; a person applies it; the benchmark's faults and judges are not among what it changes |
 | Prompt injection through content the AI reads | readers of incoming content have no action tools; prompts change only by proposal; external writes are a click |
 | Generated code escaping its sandbox | functions run in separate processes with folder, domain, action, memory and time limits; new functions start off |
 | A runaway feedback loop in ranking | learned factors are derived on read, clamped (¼…4), never stored; pins and hides always win; reset is a click |

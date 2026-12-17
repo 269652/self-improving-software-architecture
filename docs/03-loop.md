@@ -44,11 +44,17 @@ queue, a changed order in an adaptive place, a message to the developer.
 
 **7. Judge.** Something **outside the AI** judges the result:
 
+- the part's own **check, red then green**: before the change the part is asked again without doing anything for real (a flow's
+  failed run, dry, with its input; a view against its data; a probe). The failure should show. After the change, it should not;
+- a **guard** reads the change itself and names what looks like a failure hidden instead of repaired (an error swallowed, a check
+  taken out). A change it names is never kept by itself;
 - a **probe** (a read-only check declared by the plugin) runs again at once;
 - the **problem returning** rolls the change back;
 - for anything new, a **person** decides.
 
-**8. Keep or roll back.** A change on trial is held as one undo entry. It is kept on the person's word or after a quiet period
+**8. Keep or roll back.** A try whose check still fails, or which the guard names, is taken back at once. The next try is
+told what the earlier ones did and why they didn't count, up to a small limit (for example three). Every try is archived with
+the problem. A change on trial is held as one undo entry. It is kept on the person's word or after a quiet period
 (for example 7 days without the problem returning). It is rolled back with one click, or by itself when the judge says so.
 
 ## Relation to MAPE-K
@@ -63,7 +69,7 @@ explicit decision step:
 | Plan | rules → intents; the assistant's plan for a repair; a pitch a person refines |
 | Execute | the intent, on trial, as one undo entry |
 | Knowledge | the kit's self-description; part versions; the feedback ledger; the rules |
-| **Decide** (added) | a probe, the problem's return, or a person: keep or roll back |
+| **Decide** (added) | the part's check red → green, the guard, a probe, the problem's return, or a person: keep or roll back |
 
 ## Two speeds
 
@@ -77,8 +83,13 @@ explicit decision step:
 The rules are data in the kit, so the loop can propose changes to them like any other part:
 
 - `learn`: a rule derived from repeated corrections, proposed for review (a person makes it a rule);
-- measuring intents: whether a situation went away after its intent ran. A rule that doesn't help loses weight. *(Planned in
-  the reference implementation.)*
+- **measuring intents**: each intent acted on is noted. After a settling period (for example three days) it counts as having
+  helped if its situation went away, or as persisting if not. A rule's weight is (helped + 1) / (decided + 2). Offers of rules
+  that helped come first, and a rule that keeps not helping is marked weak for a person to change;
+- **repair memory**: a repair that was kept is remembered by the kind of part and the shape of its error, and offered to the
+  next repair of a similar problem;
+- **the repairer improves itself**: its own instructions and a variant repair the same planted faults (a benchmark). If the
+  variant does better, it becomes a proposal that a person applies.
 
 What the loop can never change is the loop's ground: the safety tiers, the rights gate, undo, versions and safe mode. That is
 what keeps the recursion bounded.

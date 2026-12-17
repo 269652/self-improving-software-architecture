@@ -39,7 +39,13 @@ paths below are in the Zeff repository unless noted.
 | Owners | `src/rsi/owners.ts` |
 | Probes | `src/rsi/probes.ts`; declared under `contributes.probes` |
 | Repairs on trial | `src/rsi/auto-fix.ts` |
-| Repair assistant | `src/rsi/repair.ts` |
+| Repair assistant, tries and their archive | `src/rsi/repair.ts` (`MAX_ATTEMPTS`, `experience`) |
+| Acceptance check (red → green) | `src/rsi/verify.ts` |
+| The guard | `src/rsi/guard.ts` |
+| Repair memory | `src/rsi/memory.ts` |
+| Effects of rules | `src/rsi/effects.ts`; the flow action `rsi.effects` |
+| Fault-injection benchmark | `src/rsi/bench.ts` |
+| The repairer improving itself | `src/rsi/harness.ts`; tests in `tests/rsi-gaps.test.ts` |
 | An agent's failing tool | `src/rsi/tool-failures.ts`, on the signal `run.ended` |
 | Offers in the attention list | `src/rsi/offers.ts`, `src/rsi/attention.ts`; the OS's `attentionSources` |
 | Scheduled-task watchdog | `src/lib/plugin-kit/scheduled-tasks.ts` (`waitMs`) |

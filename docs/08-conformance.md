@@ -22,6 +22,10 @@ A system follows this model when each of these holds, and the right column says 
 | 14 | Intents have fixed tiers that rules can't raise | language and engine tests |
 | 15 | Safe mode turns off everything stored and still allows repair | a test that starts in safe mode and repairs a broken part |
 | 16 | Usage notes contain names and counts only | a test that records uses with content and asserts it is not kept |
+| 17 | A repair is checked red before and green after, outside the AI | a test that plants a fault, repairs it and reads the check kept with the repair |
+| 18 | A change that hides a failure is never kept by itself | a test where the change swallows the error: it is taken back, and not kept after the quiet period |
+| 19 | A try that didn't count is taken back, and the next one is told why | a test with a first try that changes the wrong part |
+| 20 | The improver's own instructions change only by proposal | a test where a better variant yields an open proposal and nothing is applied |
 
 ## What to measure
 
@@ -43,8 +47,13 @@ Self-improving systems are usually measured by how good the final product is. Th
 
 **Intents**
 
-- whether a situation went away after its intent ran, per rule. Rules that don't help lose weight. *(Planned in the reference
-  implementation.)*
+- per rule: tries, helped, persisting, not yet decided; weight = (helped + 1) / (decided + 2); weak when decided at least four
+  times with a weight under ¼.
+
+**The repairer, on planted faults**
+
+- reproduced (red before), repaired (green after), tries, taken back, flagged by the guard, regressed (a healthy part beside it
+  broken), time. Compare instructions on the same faults, never across different fault sets.
 
 **Adaptive places**
 
@@ -55,10 +64,13 @@ change fixed it.
 
 ## Open questions
 
-- **Evidence for the process.** Comparing improvement procedures from the same start at a matched budget, and repeating the whole
-  loop, is still rare in the field and not done for the reference implementation.
-- **Gaming the judge.** Probes, the problem's return and a person's review make it less likely that a repair hides a failure
-  instead of fixing it. Nothing rules it out.
+- **Evidence for the process.** The reference implementation has a benchmark of planted faults and compares repair instructions
+  on it, but it has not yet been run with a real model on a schedule, and no scores over time are published. Comparing
+  procedures at a matched budget, and repeating the whole loop, is still rare in the field.
+- **Planted faults are not real faults.** A benchmark of known faults measures what it plants. Real problems are messier; the
+  repair memory and the effects of rules measure on those, but only for the one person using the instance.
+- **Gaming the judge.** The acceptance check, the guard, probes, the problem's return and a person's review make it less likely
+  that a repair hides a failure instead of fixing it. The guard reads patterns, so nothing rules it out.
 - **Did a kept change help?** Comparing use before and after a trial is not built in the reference implementation yet.
 - **The core still needs people.** What lives below the line (tens of thousands of lines in the reference implementation) is
   repaired by developers. How small a useful core can get is open.

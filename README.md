@@ -61,8 +61,9 @@ may go without a person.
 7. **Every intent has a fixed safety tier.** Looking costs nothing. A repair runs on trial with one undo. Anything new is a
    proposal that a person applies. Anything that leaves the system is a person's click. The tier belongs to the intent, not to
    the rule, so no rule can raise it.
-8. **Trial, then keep.** An automatic change is held as one undo entry. It is judged by something outside the AI, such as a probe,
-   the problem returning or a person. Then it is kept or rolled back.
+8. **Trial, then keep.** An automatic change is held as one undo entry. It is judged by something outside the AI: the part checked
+   red before and green after, a guard against hidden failures, a probe, the problem returning or a person. Then it is kept or
+   rolled back. What the improver does is measured, its rules by their effects and the repairer on planted faults.
 9. **Consent at the boundary.** Writes to the outside world (a message, a comment, a booking) need a person's click. An AI that
    processes incoming content (mail, tickets, web pages) gets no tools that act.
 10. **Parity before replacement.** A rebuilt feature replaces the old one only when it does everything the old one did (1:1).
@@ -80,7 +81,7 @@ may go without a person.
 | [2. The kit](docs/02-kit.md) | The languages that features are written in, and why they make improvement safe |
 | [3. The improvement loop](docs/03-loop.md) | Signal → situation → rule → intent → act → judge → keep or roll back, and how it maps to MAPE-K |
 | [4. The RSI language](docs/04-rsi-language.md) | A small rule language for self-improvement: grammar, semantics, defaults, goals |
-| [5. Mechanisms](docs/05-mechanisms.md) | The catalogue: problem sink, owners, probes, drift, `attempt` / `makeItWork`, repairs on trial, proposals and pitches, adaptive slots, usage notes, the feedback ledger, safe mode |
+| [5. Mechanisms](docs/05-mechanisms.md) | The catalogue: problem sink, owners, probes, drift, `attempt` / `makeItWork`, repairs on trial, the acceptance check, the guard, tries and their archive, repair memory, effects of rules, the fault-injection benchmark, the repairer improving itself, proposals and pitches, adaptive slots, usage notes, the feedback ledger, safe mode |
 | [6. Safety model](docs/06-safety.md) | Invariants, safety tiers, the rights gate, consent, threats and what counters them |
 | [7. Zeff as the reference](docs/07-reference-implementation.md) | Every concept with the file that implements it |
 | [8. Conformance and measurement](docs/08-conformance.md) | A checklist with tests that make each guarantee checkable, what to measure, and open questions |
