@@ -1,0 +1,31 @@
+{
+ "ai": {
+  "provider": "claude",
+  "model": "sonnet",
+  "maxPrompt": null
+ },
+ "ms": 275409,
+ "score": {
+  "faults": 1,
+  "reproduced": 1,
+  "repaired": 1,
+  "flagged": 0,
+  "regressed": 0,
+  "tries": 1,
+  "takenBack": 0,
+  "ms": 275290
+ },
+ "runs": [
+  {
+   "id": "view-unknown-element",
+   "kind": "view",
+   "reproduced": true,
+   "repaired": true,
+   "tries": 1,
+   "takenBack": 0,
+   "flagged": false,
+   "regressed": false,
+   "ms": 275290
+  }
+ ]
+}

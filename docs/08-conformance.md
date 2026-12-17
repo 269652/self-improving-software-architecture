@@ -65,7 +65,8 @@ change fixed it.
 ## Open questions
 
 - **Evidence for the process.** The reference implementation has a benchmark of planted faults and compares repair instructions
-  on it, but it has not yet been run with a real model on a schedule, and no scores over time are published. Comparing
+  on it. First runs with a real model are in [benchmarks/](../benchmarks/README.md): a smoke test of three faults, not a rate. It
+  does not yet run on a schedule, and there are no scores over time. Comparing
   procedures at a matched budget, and repeating the whole loop, is still rare in the field.
 - **Planted faults are not real faults.** A benchmark of known faults measures what it plants. Real problems are messier; the
   repair memory and the effects of rules measure on those, but only for the one person using the instance.

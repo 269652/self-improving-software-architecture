@@ -104,7 +104,9 @@ is one more judge, not the last one.
 **Purpose.** One failed try should not end a repair, and the next try should learn from it.
 
 **How.** On trial, up to a small number of tries (three in the reference). A try whose check still fails, or which the guard
-names, is taken back at once. The next try is given what the earlier ones did and why they didn't count. If none counts, the
+names, is taken back at once. A try that changes nothing doesn't count either, unless it handed the problem on (to a developer,
+or as a proposal only a person applies): then changing nothing was right. The next try is given what the earlier ones did and
+why they didn't count. If none counts, the
 last one is taken back too, and the problem waits for a person. Every try (what it changed, what its check and the guard said)
 is kept with the problem, as an archive of candidates.
 

@@ -52,7 +52,8 @@ queue, a changed order in an adaptive place, a message to the developer.
 - the **problem returning** rolls the change back;
 - for anything new, a **person** decides.
 
-**8. Keep or roll back.** A try whose check still fails, or which the guard names, is taken back at once. The next try is
+**8. Keep or roll back.** A try whose check still fails, or which the guard names, is taken back at once. A try that changes
+nothing counts as one that didn't either, unless it handed the problem on (to a developer, or as a proposal). The next try is
 told what the earlier ones did and why they didn't count, up to a small limit (for example three). Every try is archived with
 the problem. A change on trial is held as one undo entry. It is kept on the person's word or after a quiet period
 (for example 7 days without the problem returning). It is rolled back with one click, or by itself when the judge says so.

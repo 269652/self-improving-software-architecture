@@ -85,6 +85,7 @@ may go without a person.
 | [6. Safety model](docs/06-safety.md) | Invariants, safety tiers, the rights gate, consent, threats and what counters them |
 | [7. Zeff as the reference](docs/07-reference-implementation.md) | Every concept with the file that implements it |
 | [8. Conformance and measurement](docs/08-conformance.md) | A checklist with tests that make each guarantee checkable, what to measure, and open questions |
+| [Benchmarks](benchmarks/README.md) | Runs of the reference implementation's repairer on planted faults, with real AI providers |
 
 ## Status
 

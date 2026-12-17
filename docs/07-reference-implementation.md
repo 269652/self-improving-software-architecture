@@ -66,6 +66,7 @@ paths below are in the Zeff repository unless noted.
 | A plugin built only from kit parts | `plugins/team-setup` in zeff-plugins (setup steps and a card on Today, all blocks) |
 | Self Improvement (usage digest, suggestions, pitches; its findings as an adaptive slot with `<improve/>`) | `plugins/introspection-ext` in zeff-plugins |
 | Test that a plugin's blocks render and use only view-safe actions | `tests/setup-guide.test.ts` |
+| The repair benchmark with a real AI (any provider: Copilot, Claude, Codex or a local model) | `scripts/rsi-bench.mts`; results in [benchmarks/](../benchmarks/README.md) |
 
 ## Longer write-ups in the Zeff repository
 

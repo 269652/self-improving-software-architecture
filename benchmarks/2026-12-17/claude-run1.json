@@ -1,0 +1,53 @@
+{
+ "ai": {
+  "provider": "claude",
+  "model": "sonnet",
+  "maxPrompt": null
+ },
+ "ms": 551403,
+ "score": {
+  "faults": 3,
+  "reproduced": 3,
+  "repaired": 2,
+  "flagged": 0,
+  "regressed": 0,
+  "tries": 2,
+  "takenBack": 0,
+  "ms": 551360
+ },
+ "runs": [
+  {
+   "id": "view-unknown-element",
+   "kind": "view",
+   "reproduced": true,
+   "repaired": false,
+   "tries": 0,
+   "takenBack": 0,
+   "flagged": false,
+   "regressed": false,
+   "ms": 269906
+  },
+  {
+   "id": "lambda-does-not-load",
+   "kind": "lambda",
+   "reproduced": true,
+   "repaired": true,
+   "tries": 1,
+   "takenBack": 0,
+   "flagged": false,
+   "regressed": false,
+   "ms": 228116
+  },
+  {
+   "id": "flow-missing-action",
+   "kind": "flow",
+   "reproduced": true,
+   "repaired": true,
+   "tries": 1,
+   "takenBack": 0,
+   "flagged": false,
+   "regressed": false,
+   "ms": 53338
+  }
+ ]
+}

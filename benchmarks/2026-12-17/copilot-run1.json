@@ -1,0 +1,56 @@
+{
+ "ai": {
+  "provider": "copilot",
+  "model": "",
+  "maxPrompt": null
+ },
+ "ms": 31487,
+ "score": {
+  "faults": 3,
+  "reproduced": 3,
+  "repaired": 0,
+  "flagged": 0,
+  "regressed": 0,
+  "tries": 0,
+  "takenBack": 0,
+  "ms": 31369
+ },
+ "runs": [
+  {
+   "id": "view-unknown-element",
+   "kind": "view",
+   "reproduced": true,
+   "repaired": false,
+   "tries": 0,
+   "takenBack": 0,
+   "flagged": false,
+   "regressed": false,
+   "ms": 10571,
+   "error": "Your GitHub Copilot plan's monthly quota is used up: every A…"
+  },
+  {
+   "id": "lambda-does-not-load",
+   "kind": "lambda",
+   "reproduced": true,
+   "repaired": false,
+   "tries": 0,
+   "takenBack": 0,
+   "flagged": false,
+   "regressed": false,
+   "ms": 9838,
+   "error": "Your GitHub Copilot plan's monthly quota is used up: every A…"
+  },
+  {
+   "id": "flow-missing-action",
+   "kind": "flow",
+   "reproduced": true,
+   "repaired": false,
+   "tries": 0,
+   "takenBack": 0,
+   "flagged": false,
+   "regressed": false,
+   "ms": 10960,
+   "error": "Your GitHub Copilot plan's monthly quota is used up: every A…"
+  }
+ ]
+}
